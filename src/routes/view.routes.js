@@ -2,14 +2,18 @@ import express from "express";
 
 import ClientModel from "../models/client.model.js";
 
-import validate from "../middlewares/validate.middleware.js";
-
 import {
   clientCreateSchema,
   clientUpdateSchema,
 } from "../schemas/client.schema.js";
 
 const router = express.Router();
+
+const isDuplicateEmailError = (error) => {
+  return (
+    error.code === 11000 && (error.keyPattern?.email || error.keyValue?.email)
+  );
+};
 
 // GET /views/clients/new
 router.get("/clients/new", (req, res) => {
@@ -46,6 +50,15 @@ router.post("/clients", async (req, res, next) => {
 
     res.redirect("/views/clients");
   } catch (error) {
+    if (isDuplicateEmailError(error)) {
+      return res.status(409).render("new-client", {
+        errors: {
+          email: ["Este e-mail já está em uso."],
+        },
+        formData: req.body,
+      });
+    }
+
     next(error);
   }
 });
@@ -103,6 +116,26 @@ router.post("/clients/:id/edit", async (req, res, next) => {
 
     res.redirect("/views/clients");
   } catch (error) {
+    if (isDuplicateEmailError(error)) {
+      try {
+        const client = await ClientModel.findById(req.params.id);
+
+        if (!client) {
+          return res.status(404).send("Cliente não encontrado.");
+        }
+
+        return res.status(409).render("edit-client", {
+          client,
+          errors: {
+            email: ["Este e-mail já está em uso."],
+          },
+          formData: req.body,
+        });
+      } catch (lookupError) {
+        return next(lookupError);
+      }
+    }
+
     next(error);
   }
 });
