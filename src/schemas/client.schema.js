@@ -4,12 +4,14 @@ const clientCreateSchema = z.object({
   firstName: z
     .string()
     .trim()
-    .min(2, "O nome deve ter pelo menos 2 caracteres."),
+    .min(2, "O nome deve ter pelo menos 2 caracteres.")
+    .max(40, "O nome deve ter no máximo 40 caracteres."),
 
   lastName: z
     .string()
     .trim()
-    .min(2, "O sobrenome deve ter pelo menos 2 caracteres."),
+    .min(2, "O sobrenome deve ter pelo menos 2 caracteres.")
+    .max(32, "O sobrenome deve ter no máximo 32 caracteres"),
 
   email: z.string().trim().email("Informe um e-mail válido."),
 

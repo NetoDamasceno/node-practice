@@ -6,12 +6,14 @@ const clientSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+      maxlength: [40, "O nome deve ter no máximo 40 caracteres."],
     },
 
     lastName: {
       type: String,
       required: true,
       trim: true,
+      maxlength: [32, "O sobrenome deve ter no máximo 32 caracteres."],
     },
 
     email: {

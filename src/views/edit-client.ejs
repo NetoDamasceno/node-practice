@@ -57,6 +57,7 @@
               type="text"
               id="firstName"
               name="firstName"
+              maxlength="40"
               value="<%= formData?.firstName ?? client.firstName %>"
               required
               class="<%= errors?.firstName
@@ -86,6 +87,7 @@
               type="text"
               id="lastName"
               name="lastName"
+              maxlength="32"
               value="<%= formData?.lastName ?? client.lastName %>"
               required
               class="<%= errors?.lastName
