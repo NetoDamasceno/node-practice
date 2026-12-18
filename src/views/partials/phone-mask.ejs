@@ -1,0 +1,38 @@
+
+<script>
+  const phoneInput = document.querySelector("#phone");
+
+  if (phoneInput) {
+    function formatPhone(value) {
+      const digits = value.replace(/\D/g, "").slice(0, 11);
+
+      if (!digits) {
+        return "";
+      }
+
+      if (digits.length <= 2) {
+        return `(${digits}`;
+      }
+
+      const ddd = digits.slice(0, 2);
+      const number = digits.slice(2);
+
+      if (digits.length <= 6) {
+        return `(${ddd}) ${number}`;
+      }
+
+      if (digits.length <= 10) {
+        return `(${ddd}) ${number.slice(0, 4)}-${number.slice(4)}`;
+      }
+
+      return `(${ddd}) ${number.slice(0, 5)}-${number.slice(5)}`;
+    }
+
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = formatPhone(phoneInput.value);
+    });
+
+    // Formata também um telefone que já veio preenchido.
+    phoneInput.value = formatPhone(phoneInput.value);
+  }
+</script>

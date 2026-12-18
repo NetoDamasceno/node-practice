@@ -146,6 +146,9 @@
               type="tel"
               id="phone"
               name="phone"
+              inputmode="numeric"
+              maxlength="15"
+              autocomplete="tel"
               value="<%= formData?.phone || "" %>"
               required
               class="<%= errors?.phone
@@ -232,5 +235,6 @@
       </form>
 
     </main>
+    <%- include("./partials/phone-mask.ejs") %>
   </body>
 </html>
