@@ -1,0 +1,47 @@
+
+<script>
+  const filterButtons = document.querySelectorAll("[data-filter]");
+  const clientRows = document.querySelectorAll("#clientsTable tbody tr");
+  const clientsTable = document.querySelector("#clientsTable");
+  const filteredEmptyState = document.querySelector("#filteredEmptyState");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedFilter = button.dataset.filter;
+
+      let visibleClients = 0;
+
+      // Atualiza o destaque visual dos cards.
+      filterButtons.forEach((filterButton) => {
+        filterButton.setAttribute(
+          "aria-pressed",
+          filterButton === button ? "true" : "false"
+        );
+      });
+
+      // Filtra os clientes da tabela.
+      clientRows.forEach((row) => {
+        const clientStatus = row.dataset.status;
+
+        const shouldShow =
+          selectedFilter === "all" ||
+          clientStatus === selectedFilter;
+
+        row.hidden = !shouldShow;
+
+        if (shouldShow) {
+          visibleClients++;
+        }
+      });
+
+      // Controla a tabela e a mensagem de estado vazio.
+      if (clientsTable && filteredEmptyState) {
+        clientsTable.hidden = visibleClients === 0;
+        filteredEmptyState.classList.toggle(
+          "hidden",
+          visibleClients > 0
+        );
+      }
+    });
+  });
+</script>

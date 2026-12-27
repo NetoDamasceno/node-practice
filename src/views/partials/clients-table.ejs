@@ -15,7 +15,7 @@
   <% if (clients.length > 0) { %>
 
     <div class="overflow-x-auto">
-      <table class="w-full text-left text-sm">
+      <table id="clientsTable" class="w-full text-left text-sm">
 
         <thead class="bg-slate-50 text-xs uppercase text-slate-500">
           <tr>
@@ -44,7 +44,10 @@
         <tbody class="divide-y divide-slate-100">
           <% clients.forEach(client => { %>
 
-            <tr class="transition hover:bg-slate-50">
+            <tr 
+              class="transition hover:bg-slate-50"
+              data-status="<%= client.status %>"
+            >
 
               <!-- Cliente -->
               <td class="whitespace-nowrap px-6 py-4">
@@ -141,6 +144,19 @@
         </tbody>
 
       </table>
+       <!-- Mensagem quando nenhum cliente corresponde ao filtro -->
+      <div
+        id="filteredEmptyState"
+        class="hidden px-6 py-12 text-center"
+      >
+        <h3 class="text-lg font-semibold text-slate-900">
+          Nenhum cliente encontrado
+        </h3>
+
+        <p class="mt-2 text-sm text-slate-500">
+          Não existem clientes com esse status no momento.
+        </p>
+      </div>
     </div>
 
   <% } else { %>
