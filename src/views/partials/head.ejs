@@ -32,6 +32,16 @@
       font-family: "Inter", sans-serif;
     }
 
+    /* Oculta a barra de rolagem sem desativar a navegação */
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
     /* Transições suaves entre os temas */
     body,
     header,
@@ -103,7 +113,7 @@
     }
 
     /* Divisores da tabela */
-    html.dark-mode .divide-slate-100 > :not(:last-child) {
+    html.dark-mode .divide-slate-100 > :not(:first-child) {
       border-color: #334155 !important;
     }
 
