@@ -4,10 +4,24 @@
 
   <title>ClientHub | Painel de Clientes</title>
 
+  <!-- Aplica o tema salvo antes da renderização da página -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("clienthub-theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.classList.add("dark-mode");
+      }
+    } catch (error) {
+      console.warn("Não foi possível recuperar o tema salvo.");
+    }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
@@ -16,6 +30,208 @@
   <style>
     body {
       font-family: "Inter", sans-serif;
+    }
+
+    /* Transições suaves entre os temas */
+    body,
+    header,
+    main,
+    section,
+    div,
+    button,
+    a,
+    input,
+    select,
+    table,
+    dialog {
+      transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease;
+    }
+
+    /* ==============================
+       DARK MODE
+    ============================== */
+
+    html.dark-mode body {
+      background-color: #0f172a !important;
+      color: #e2e8f0;
+    }
+
+    /* Fundos */
+    html.dark-mode .bg-white {
+      background-color: #1e293b !important;
+    }
+
+    html.dark-mode .bg-slate-50 {
+      background-color: #0f172a !important;
+    }
+
+    html.dark-mode .bg-slate-100 {
+      background-color: #334155 !important;
+    }
+
+    /* Textos */
+    html.dark-mode .text-slate-900 {
+      color: #f1f5f9 !important;
+    }
+
+    html.dark-mode .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+
+    html.dark-mode .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+
+    html.dark-mode .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+
+    /* Bordas */
+    html.dark-mode .border-slate-100 {
+      border-color: #334155 !important;
+    }
+
+    html.dark-mode .border-slate-200 {
+      border-color: #334155 !important;
+    }
+
+    html.dark-mode .border-slate-300 {
+      border-color: #475569 !important;
+    }
+
+    /* Divisores da tabela */
+    html.dark-mode .divide-slate-100 > :not(:last-child) {
+      border-color: #334155 !important;
+    }
+
+    /* Hover */
+    html.dark-mode .hover\:bg-slate-50:hover {
+      background-color: #334155 !important;
+    }
+
+    html.dark-mode .hover\:bg-slate-100:hover {
+      background-color: #475569 !important;
+    }
+
+    html.dark-mode .hover\:text-slate-900:hover {
+      color: #f8fafc !important;
+    }
+
+    html.dark-mode .hover\:bg-slate-700:hover {
+      background-color: #475569 !important;
+    }
+
+    /* Formulários */
+    html.dark-mode input,
+    html.dark-mode select,
+    html.dark-mode textarea {
+      background-color: #0f172a !important;
+      color: #e2e8f0 !important;
+      border-color: #475569;
+    }
+
+    html.dark-mode input::placeholder,
+    html.dark-mode textarea::placeholder {
+      color: #64748b;
+    }
+
+    html.dark-mode input:focus,
+    html.dark-mode select:focus,
+    html.dark-mode textarea:focus {
+      border-color: #94a3b8 !important;
+      --tw-ring-color: #475569 !important;
+    }
+
+    html.dark-mode option {
+      background-color: #1e293b;
+      color: #e2e8f0;
+    }
+
+    /* Botões secundários */
+    html.dark-mode .hover\:bg-slate-50:hover {
+      background-color: #334155 !important;
+    }
+
+    /* Modal */
+    html.dark-mode dialog {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0;
+    }
+
+    html.dark-mode dialog::backdrop {
+      background-color: rgb(2 6 23 / 75%);
+    }
+
+    /* Preserva as cores semânticas dos status e dos alertas */
+
+    /* Interruptor de tema */
+    html.dark-mode #themeToggle {
+      background-color: #334155 !important;
+    }
+
+    /* Cards de status */
+    html.dark-mode .bg-blue-50 {
+      background-color: #172554 !important;
+    }
+
+    html.dark-mode .text-blue-700 {
+      color: #93c5fd !important;
+    }
+
+    html.dark-mode .bg-amber-50 {
+      background-color: #451a03 !important;
+    }
+
+    html.dark-mode .text-amber-700 {
+      color: #fcd34d !important;
+    }
+
+    html.dark-mode .bg-emerald-50 {
+      background-color: #064e3b !important;
+    }
+
+    html.dark-mode .text-emerald-700 {
+      color: #6ee7b7 !important;
+    }
+
+    /* Alertas de validação */
+    html.dark-mode .bg-red-50 {
+      background-color: #450a0a !important;
+    }
+
+    html.dark-mode .border-red-200 {
+      border-color: #7f1d1d !important;
+    }
+
+    html.dark-mode .text-red-800 {
+      color: #fecaca !important;
+    }
+
+    html.dark-mode .text-red-700 {
+      color: #fca5a5 !important;
+    }
+
+    html.dark-mode .text-red-600 {
+      color: #f87171 !important;
+    }
+
+    /* Botões de exclusão */
+    html.dark-mode .border-red-200 {
+      border-color: #7f1d1d !important;
+    }
+
+    html.dark-mode .hover\:bg-red-50:hover {
+      background-color: #450a0a !important;
+    }
+
+    /* Destaque apenas do card de filtro selecionado */
+    html.dark-mode button[data-filter][aria-pressed="true"] {
+      border-color: #64748b !important;
+      --tw-ring-color: #64748b !important;
     }
   </style>
 </head>

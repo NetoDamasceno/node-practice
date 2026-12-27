@@ -1,5 +1,7 @@
+
 <header class="border-b border-slate-200 bg-white">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
     <div>
       <h1 class="text-xl font-bold tracking-tight text-slate-900">
         ClientHub
@@ -10,10 +12,81 @@
       </p>
     </div>
 
-    <div
-      class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white"
-    >
-      C
+    <div class="flex items-center gap-5">
+
+      <!-- Alternância de tema -->
+      <button
+        type="button"
+        id="themeToggle"
+        aria-label="Ativar modo escuro"
+        aria-pressed="false"
+        class="relative flex h-8 w-14 items-center rounded-full bg-slate-200 p-1 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
+      >
+        <!-- Ícone do sol -->
+        <span class="absolute left-1.5 text-xs" aria-hidden="true">
+          ☀
+        </span>
+
+        <!-- Ícone da lua -->
+        <span class="absolute right-1.5 text-xs" aria-hidden="true">
+          ☾
+        </span>
+
+        <!-- Bolinha deslizante -->
+        <span
+          id="themeToggleThumb"
+          class="toggle-thumb relative z-10 h-6 w-6 rounded-full bg-white shadow-md transition-transform duration-300"
+        ></span>
+      </button>
+
+      <!-- Avatar -->
+      <div
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white"
+      >
+        C
+      </div>
+
     </div>
   </div>
 </header>
+
+<script>
+  const themeToggle = document.querySelector("#themeToggle");
+  const themeToggleThumb = document.querySelector("#themeToggleThumb");
+
+  // Verifica o tema aplicado no carregamento.
+  const isDarkMode = document.documentElement.classList.contains("dark-mode");
+
+  function updateThemeButton(isDark) {
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Ativar modo claro" : "Ativar modo escuro"
+    );
+
+    themeToggleThumb.style.transform = isDark
+      ? "translateX(24px)"
+      : "translateX(0)";
+    
+  }
+
+  // Sincroniza o botão com o tema atual.
+  updateThemeButton(isDarkMode);
+
+  // Alterna o tema ao clicar.
+  themeToggle.addEventListener("click", () => {
+    const isDark = document.documentElement.classList.toggle("dark-mode");
+
+    try {
+      localStorage.setItem(
+        "clienthub-theme",
+        isDark ? "dark" : "light"
+      );
+    } catch (error) {
+      console.warn("Não foi possível salvar a preferência de tema.");
+    }
+
+    updateThemeButton(isDark);
+  });
+</script>
