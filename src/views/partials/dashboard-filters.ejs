@@ -5,11 +5,74 @@
   const clientsTable = document.querySelector("#clientsTable");
   const filteredEmptyState = document.querySelector("#filteredEmptyState");
 
+  const searchInput = document.querySelector("#clientSearch");
+  const clearSearchButton = document.querySelector("#clearClientSearch");
+
+  // Estado inicial dos filtros.
+  let selectedFilter = "all";
+
+  // Normaliza o texto para ignorar maiúsculas e acentos.
+  function normalizeText(text) {
+    return text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
+  }
+
+  // Aplica a pesquisa e o filtro de status simultaneamente.
+  function applyFilters() {
+    const searchTerm = normalizeText(searchInput?.value || "");
+
+    let visibleClients = 0;
+
+    clientRows.forEach((row) => {
+      const clientStatus = row.dataset.status;
+
+      // Pesquisa somente pelo nome e sobrenome.
+      const clientName = normalizeText(
+        row.querySelector("td:first-child")?.textContent || ""
+      );
+
+      const matchesStatus =
+        selectedFilter === "all" ||
+        clientStatus === selectedFilter;
+
+      const matchesSearch =
+        clientName.includes(searchTerm);
+
+      const shouldShow = matchesStatus && matchesSearch;
+
+      row.hidden = !shouldShow;
+
+      if (shouldShow) {
+        visibleClients++;
+      }
+    });
+
+    // Controla a tabela e a mensagem de estado vazio.
+    if (clientsTable && filteredEmptyState) {
+      clientsTable.hidden = visibleClients === 0;
+
+      filteredEmptyState.classList.toggle(
+        "hidden",
+        visibleClients > 0
+      );
+    }
+
+    // Exibe ou oculta o botão de limpar pesquisa.
+    if (clearSearchButton && searchInput) {
+      clearSearchButton.classList.toggle(
+        "hidden",
+        searchInput.value.length === 0
+      );
+    }
+  }
+
+  // Eventos dos filtros de status.
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const selectedFilter = button.dataset.filter;
-
-      let visibleClients = 0;
+      selectedFilter = button.dataset.filter;
 
       // Atualiza o destaque visual dos cards.
       filterButtons.forEach((filterButton) => {
@@ -19,29 +82,21 @@
         );
       });
 
-      // Filtra os clientes da tabela.
-      clientRows.forEach((row) => {
-        const clientStatus = row.dataset.status;
-
-        const shouldShow =
-          selectedFilter === "all" ||
-          clientStatus === selectedFilter;
-
-        row.hidden = !shouldShow;
-
-        if (shouldShow) {
-          visibleClients++;
-        }
-      });
-
-      // Controla a tabela e a mensagem de estado vazio.
-      if (clientsTable && filteredEmptyState) {
-        clientsTable.hidden = visibleClients === 0;
-        filteredEmptyState.classList.toggle(
-          "hidden",
-          visibleClients > 0
-        );
-      }
+      applyFilters();
     });
   });
+
+  // Pesquisa instantânea.
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilters);
+  }
+
+  // Limpa a pesquisa.
+  if (clearSearchButton && searchInput) {
+    clearSearchButton.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilters();
+      searchInput.focus();
+    });
+  }
 </script>

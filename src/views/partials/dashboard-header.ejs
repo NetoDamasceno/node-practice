@@ -1,6 +1,7 @@
 
 <!-- Header da página -->
 <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
   <div>
     <h2 class="text-2xl font-bold tracking-tight text-slate-900">
       Clientes
@@ -11,10 +12,58 @@
     </p>
   </div>
 
+  <!-- Barra de pesquisa -->
+  <div class="relative w-full sm:max-w-xs">
+
+    <!-- Ícone de pesquisa -->
+    <svg
+      class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.35-4.35" />
+    </svg>
+
+    <input
+      type="text"
+      id="clientSearch"
+      placeholder="Pesquisar cliente..."
+      autocomplete="off"
+      aria-label="Pesquisar cliente pelo nome"
+      class="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:ring-2 focus:ring-slate-100"
+    />
+
+    <!-- Botão para limpar a pesquisa -->
+    <button
+      type="button"
+      id="clearClientSearch"
+      aria-label="Limpar pesquisa"
+      class="absolute right-3 top-1/2 hidden -translate-y-1/2 text-slate-400 transition hover:text-slate-700"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-4 w-4"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- Novo cliente -->
   <a
     href="/views/clients/new"
-    class="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700"
+    class="whitespace-nowrap rounded-lg bg-slate-900 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700"
   >
     + Novo cliente
   </a>
+
 </div>
